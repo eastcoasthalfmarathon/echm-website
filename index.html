@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-h1<head>
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#062f43">
@@ -11,13 +11,55 @@ h1<head>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--white);line-height:1.6}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin:auto}
 .topbar{background:var(--navy);color:#d8f8f5;font-size:12px;letter-spacing:.08em}.topbar .container{display:flex;justify-content:space-between;padding:9px 0;gap:12px;flex-wrap:wrap}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(220,232,235,.8)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.04em;color:var(--navy)}.brandmark{width:43px;height:43px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:var(--cyan);font-size:15px;font-weight:950}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:800}.links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:750;color:#35505c}.links a:hover{color:#f5f9fa}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--turqoise);color:var(--white);font-weight:900;border:0;border-radius:999px;padding:13px 20px;font-size:13px;cursor:pointer;transition:.2s}.nav-cta:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #21c7c844}.menu{display:none;background:none;border:0;font-size:25px;color:var(--navy)}
-.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(3,37,53,.96) 0%,rgba(4,53,72,.82) 48%,rgba(4,53,72,.28) 100%),url("LX_L0822.jpg") center/cover;min-height:650px;color:white;display:flex;align-items:center}.hero:after{content:"";position:absolute;right:-110px;bottom:-240px;width:580px;height:580px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 55px #ffffff0b,0 0 0 110px #ffffff08}.hero-content{position:relative;z-index:1;padding:90px 0;max-width:720px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(46px,7vw,86px);line-height:.98;letter-spacing:-.055em;margin:14px 0 22px;font-weight:950}h1 span{color:var(--orange)}.hero p{max-width:530px;color:#e0eff1;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn-outline{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff80;color:white;border-radius:999px;padding:12px 20px;font-size:13px;font-weight:800}.hero-note{margin-top:52px;display:flex;gap:25px;flex-wrap:wrap;color:#d9eeee;font-size:12px}.hero-note strong{display:block;color:white;font-size:15px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,rgba(3,37,53,.96) 0%,rgba(4,53,72,.82) 48%,rgba(4,53,72,.28) 100%),url("LX_L0822.jpg") center/cover;min-height:650px;color:white;display:flex;align-items:center}.hero:after{display: none;}.hero-content{position:relative;z-index:1;padding:90px 0;max-width:720px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}h1{font-size:clamp(46px,7vw,86px);line-height:.98;letter-spacing:-.055em;margin:14px 0 22px;font-weight:950}h1 span{color:var(--orange)}.hero p{max-width:530px;color:#e0eff1;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn-outline{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ffffff80;color:white;border-radius:999px;padding:12px 20px;font-size:13px;font-weight:800}.hero-note{margin-top:52px;display:flex;gap:25px;flex-wrap:wrap;color:#d9eeee;font-size:12px}.hero-note strong{display:block;color:white;font-size:15px}
 .section{padding:90px 0}.section.soft{background:var(--paper)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:34px}.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:900;color:#009da5}.section h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.04em;color:var(--navy);margin:10px 0 0}.lead{max-width:570px;color:var(--muted);font-size:15px}.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
-.about-photo{min-height:430px;border-radius:var(--radius);background:linear-gradient(0deg,#062f4355,#062f4300),url("DSC01774.jpg") center/cover;box-shadow:var(--shadow);position:relative}
+.about-photo {
+    min-height: 430px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    background: #0b465b;
+}
+
+.about-slideshow {
+    position: absolute;
+    inset: 0;
+}
+
+.about-slideshow img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.about-slideshow img.active {
+    opacity: 1;
+}
+
+.about-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        #062f4355,
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.photo-tag {
+    z-index: 2;
+}
 .photo-tag{position:absolute;bottom:22px;left:22px;background:white;color:var(--navy);padding:12px 16px;border-radius:14px;font-weight:850;font-size:12px}
 .about-copy p{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px}.stat b{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.distance{font-size:35px;font-weight:950;color:var(--navy);letter-spacing:-.05em}.card h3{margin:5px 0;color:var(--navy)}.card p{font-size:13px;color:var(--muted);margin:0}.pill{display:inline-block;margin-top:18px;background:#e7fafa;color:#087b82;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border-radius:18px;overflow:hidden;background:white;border:1px solid var(--line)}.feature-img{height:190px;background-size:cover;background-position:center}.feature:nth-child(1) .feature-img{background-image:url("DSC09905.jpg")}.feature:nth-child(2) .feature-img{background-image:url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80')}.feature:nth-child(3) .feature-img{background-image:url('https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80')}.feature-body{padding:20px}.feature-body h3{margin:0 0 7px;color:var(--navy)}.feature-body p{font-size:13px;color:var(--muted);margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{border-radius:18px;overflow:hidden;background:white;border:1px solid var(--line)}.feature-img{height:190px;background-size:cover;background-position:center}.feature:nth-child(1) .feature-img{background-image:url("DSC09905.jpg")}.feature:nth-child(2) .feature-img{background-image:url('https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80')}.feature:nth-child(3) .feature-img{background-image:url("LX_L0930.jpg")}.feature-body{padding:20px}.feature-body h3{margin:0 0 7px;color:var(--navy)}.feature-body p{font-size:13px;color:var(--muted);margin:0}
 .info-band{background:var(--navy);color:white;padding:55px 0}.info-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.info-band h2{font-size:32px;line-height:1.1;margin:0;color:white}.info-band p{color:#c4d9df;margin:9px 0 0;font-size:14px}
 .details{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.detail{display:flex;gap:15px;padding:20px;background:white;border:1px solid var(--line);border-radius:16px}.detail-icon{width:42px;height:42px;flex:none;border-radius:13px;background:#e5fafa;color:#008d96;display:grid;place-items:center;font-weight:900}.detail h3{font-size:14px;margin:0 0 3px;color:var(--navy)}.detail p{font-size:12px;color:var(--muted);margin:0}
 .route-box{background:linear-gradient(130deg,#0a465a,#062f43);color:white;border-radius:24px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.route-box h2{color:white}.route-box p{color:#c9e0e5}.route-art{height:250px;border-radius:16px;background:linear-gradient(135deg,#1ac4c7aa,#0a5268aa),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80') center/cover;display:grid;place-items:center}.route-art span{font-size:62px;color:white;text-shadow:0 5px 20px #063448}
@@ -64,7 +106,30 @@ footer{background:#041f2d;color:#d4e6e9;padding:55px 0 22px}.footer-grid{display
 <div class="hero-actions"><a class="btn" href="#information">EXPLORE THE EVENT ↗</a><a class="btn-outline" href="#categories">DISCOVER RACE CATEGORIES</a></div>
 <div class="hero-note"><div><strong>KUANTAN</strong>PAHANG, MALAYSIA</div><div><strong>24 JULY 2027</strong>ELPIS EVENT MANAGEMENT</div></div>
 </div></div></section>
-<section class="section" id="about"><div class="container about-grid"><div class="about-photo"><div class="photo-tag">WELCOME TO THE EAST COAST</div></div><div class="about-copy"><div class="kicker">About the event</div><h2>A race that brings people and places together.</h2><p>EastCoast Half Marathon is a road-running event set in Kuantan, Pahang. The event aims to celebrate an active lifestyle while showcasing the city's attractions, local community and coastal character.</p><p>Whether you are chasing a personal best or taking your first steps into road racing, ECHM welcomes runners to experience the Kuantan together on <B>24 JULY 2027</B>.</p><div class="stats"><div class="stat"><b>21.0975KM</b><span>
+<section class="section" id="about"><div class="container about-grid"><div class="about-photo">
+
+    <div class="about-slideshow">
+
+        <img src="DSC01774.jpg"
+             class="active"
+             alt="EastCoast Half Marathon">
+
+        <img src="IMAGES/DSC01758.jpg"
+             alt="EastCoast Half Marathon">
+
+        <img src="IMAGES/DSC09905.jpg"
+             alt="EastCoast Half Marathon">
+
+        <img src="IMAGES/LX2L3681.jpg"
+             alt="EastCoast Half Marathon">
+
+    </div>
+
+    <div class="photo-tag">
+        WELCOME TO THE EAST COAST
+    </div>
+
+</div><div class="about-copy"><div class="kicker">About the event</div><h2>A race that brings people and places together.</h2><p>EastCoast Half Marathon is a road-running event set in Kuantan, Pahang. The event aims to celebrate an active lifestyle while showcasing the city's attractions, local community and coastal character.</p><p>Whether you are chasing a personal best or taking your first steps into road racing, ECHM welcomes runners to experience the Kuantan together on <B>24 JULY 2027</B>.</p><div class="stats"><div class="stat"><b>21.0975KM</b><span>
     Half Marathon</span></div><div class="stat"><b>10KM</b><span>Road Race</span></div><div class="stat"><b>KUANTAN</b><span>Host City</span></div></div></div></div></section>
 <section class="section soft" id="categories"><div class="container"><div class="section-head"><div><div class="kicker">Choose your challenge</div><h2>Race categories</h2></div><p class="lead">Find the distance that suits your goals. Official distances, eligibility and registration details will be announced for each edition.</p></div>
 <div class="cards">
@@ -86,8 +151,8 @@ footer{background:#041f2d;color:#d4e6e9;padding:55px 0 22px}.footer-grid{display
 <section class="section soft" id="information"><div class="container"><div class="section-head"><div><div class="kicker">Plan your race weekend</div><h2>Race information</h2></div><p class="lead">Keep all essential event information in one place. Details below are edition-dependent and will be updated once officially confirmed.</p></div>
 <div class="details">
 <div class="detail"><div class="detail-icon">01</div><div><h3>Event date</h3><p>24 JULY 2027</p></div></div>
-<div class="detail"><div class="detail-icon">02</div><div><h3>Venue & start / finish</h3><p>Official venue details will be announced by the organiser.</p></div></div>
-<div class="detail"><div class="detail-icon">03</div><div><h3>Race kit collection</h3><p>Collection date, venue and operating hours to be announced.</p></div></div>
+<div class="detail"><div class="detail-icon">02</div><div><h3>Venue & start / finish</h3><p>Jalan Masjid Negeri, Kuantan, Pahang</p></div></div>
+<div class="detail"><div class="detail-icon">03</div><div><h3>Race kit collection</h3><p>23 July 2027, 9:00 AM - 7:00 PM</p></div></div>
 <div class="detail"><div class="detail-icon">04</div><div><h3>Race-day schedule</h3><p>Flag-off times and programme will be published closer to race day.</p></div></div>
 <div class="detail"><div class="detail-icon">05</div><div><h3>Rules & regulations</h3><p>Read the official race rules, cut-off times and participant guidelines.</p></div></div>
 <div class="detail"><div class="detail-icon">06</div><div><h3>Registration</h3><p>Registration link and fees will be shared through official channels.</p></div></div>
@@ -107,5 +172,21 @@ footer{background:#041f2d;color:#d4e6e9;padding:55px 0 22px}.footer-grid{display
 <section class="info-band"><div class="container info-inner"><div><h2>Ready to experience Kuantan?</h2><p>Follow ECHM for the latest announcements and race updates.</p></div><a class="btn" href="#contact">CONNECT WITH ECHM ↗</a></div></section>
 </main>
 <footer id="contact"><div class="container"><div class="footer-grid"><div><div class="footer-brand">EASTCOAST HALF MARATHON</div><p>RUN WHERE THE CITY, MEETS THE RIVER<br>Kuantan, Pahang, Malaysia.</p><p>Official event information and updates.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#about">About ECHM</a><a href="#categories">Race categories</a><a href="#route">Race route</a><a href="#information">Race information</a></div></div><div><h4>Get in touch</h4><div class="footer-links"><a href="#" data-placeholder="email">Official email — add address</a><a href="#" data-placeholder="instagram">Instagram — add link</a><a href="#" data-placeholder="facebook">Facebook — add link</a></div></div></div><div class="copyright"><span>© <span id="year"></span> EastCoast Half Marathon. All rights reserved.</span><span>Official website · Kuantan, Pahang</span></div></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('[data-placeholder]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();alert('Please add the official '+a.dataset.placeholder+' link before publishing.')}));</script>
+<script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('[data-placeholder]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();alert('Please add the official '+a.dataset.placeholder+' link before publishing.')}));
+    const slides = document.querySelectorAll(
+    '.about-slideshow img'
+);
+
+let currentSlide = 0;
+
+setInterval(() => {
+
+    slides[currentSlide].classList.remove('active');
+
+    currentSlide = (currentSlide + 1) % slides.length;
+
+    slides[currentSlide].classList.add('active');
+
+}, 4000);
+</script>
 </body></html>
